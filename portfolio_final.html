@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddharth Venkatesh — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --accent: #7cffd4;
+    --accent2: #a78bfa;
+    --text: #e8e8f0;
+    --muted: #888899;
+    --border: rgba(255,255,255,0.08);
+    --card: rgba(255,255,255,0.04);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--accent); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 8rem 3rem 4rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,255,212,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(167,139,250,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 380px; gap: 4rem; align-items: center;
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+  h1 { font-family: 'DM Serif Display', serif; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.05; color: var(--text); margin-bottom: 1.5rem; }
+  h1 em { color: var(--accent); font-style: italic; }
+  .hero-bio { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin-bottom: 1.25rem; line-height: 1.8; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem; border-radius: 4px; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; font-family: inherit; }
+  .btn-primary { background: var(--accent); color: #0a0a0f; }
+  .btn-primary:hover { background: #a0fde0; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-photo-wrap { position: relative; }
+  .hero-photo {
+    width: 100%; aspect-ratio: 3/4; background: var(--bg3); border-radius: 8px;
+    border: 1px solid var(--border); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 0.75rem; overflow: hidden; position: relative;
+  }
+  .hero-photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(124,255,212,0.04) 0%, transparent 60%); }
+  .photo-placeholder-icon { width: 80px; height: 80px; border-radius: 50%; background: var(--bg2); border: 2px dashed rgba(124,255,212,0.3); display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+  .photo-placeholder-text { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; }
+  .hero-skills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .skill-tag { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent2); background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.2); padding: 0.3rem 0.75rem; border-radius: 100px; letter-spacing: 0.04em; }
+  section { padding: 6rem 3rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+  h2 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin-bottom: 3rem; color: var(--text); }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+  .resume-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .resume-download { display: inline-flex; align-items: center; gap: 0.75rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.5rem; margin-bottom: 3rem; text-decoration: none; color: var(--text); transition: all 0.2s; font-size: 0.9rem; }
+  .resume-download:hover { border-color: var(--accent); color: var(--accent); }
+  .resume-download .icon { width: 36px; height: 36px; background: rgba(124,255,212,0.1); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .resume-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .resume-block { margin-bottom: 2.5rem; }
+  .resume-block h3 { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .resume-entry { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+  .resume-entry:last-child { border-bottom: none; }
+  .resume-entry-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.25rem; }
+  .resume-entry-title { font-weight: 500; font-size: 0.95rem; color: var(--text); }
+  .resume-entry-date { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; }
+  .resume-entry-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .resume-entry-desc { font-size: 0.85rem; color: rgba(136,136,153,0.7); line-height: 1.6; }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 2rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .project-card:hover { border-color: rgba(124,255,212,0.3); transform: translateY(-2px); }
+  .project-image { height: 220px; background: var(--bg3); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.5rem; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .project-image::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(124,255,212,0.03) 0%, rgba(167,139,250,0.03) 100%); }
+  .project-image-placeholder { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+  .project-image-placeholder .big-icon { font-size: 2.5rem; }
+  .project-body { padding: 1.75rem; }
+  .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+  .project-meta span { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.06em; }
+  .project-meta .course { color: var(--accent2); }
+  .project-title { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--text); margin-bottom: 0.75rem; line-height: 1.2; }
+  .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.25rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .project-tag { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--accent); background: rgba(124,255,212,0.08); border: 1px solid rgba(124,255,212,0.15); padding: 0.25rem 0.6rem; border-radius: 100px; letter-spacing: 0.04em; }
+  .project-links { display: flex; gap: 0.75rem; }
+  .project-link { font-size: 0.8rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; transition: color 0.2s; }
+  .project-link:hover { color: var(--accent); }
+  .contact-section { background: var(--bg2); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-big { font-family: 'DM Serif Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; margin-bottom: 1.5rem; }
+  .contact-big em { color: var(--accent); font-style: italic; }
+  .contact-sub { color: var(--muted); margin-bottom: 2rem; font-size: 1rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-detail-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--text); transition: border-color 0.2s; }
+  .contact-detail-item:hover { border-color: var(--accent); }
+  .contact-detail-icon { width: 36px; height: 36px; background: rgba(124,255,212,0.08); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .contact-detail-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+  .contact-detail-value { font-size: 0.9rem; color: var(--muted); }
+  footer { padding: 2rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .footer-text { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.06em; }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-photo-wrap { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .resume-cols, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">// siddharth.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#resume">resume</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO / ABOUT -->
+<section class="hero" id="about">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Emerald High School — Class of 2028</div>
+      <h1>Hi, I'm<br><em>Siddharth</em></h1>
+      <p class="hero-bio">
+        I'm a 10th grader at Emerald High School with a passion for computer science and technology. I'm drawn to how code can be used to build interactive experiences — from games to tools that genuinely help people learn. Video games have always been a big part of how I think about design: what makes something fun, intuitive, and engaging?
+      </p>
+      <p class="hero-bio">
+        Currently enrolled in Computer Science Essentials, I'm building foundational skills in programming logic, block-based coding, and Python. I enjoy the problem-solving process — figuring out how to take an idea and translate it into something that actually works. I've applied those skills in two team projects: a traffic-dodging arcade game and an AI-powered study tool for AP classes.
+      </p>
+      <p class="hero-bio">
+        Looking ahead, I'm interested in pursuing computer science at the college level, with a focus on software development and game design. I want to keep growing as a programmer and eventually build things that combine creativity with technical depth.
+      </p>
+      <div class="hero-skills">
+        <span class="skill-tag">Block Coding</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Game Design</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Teamwork</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View My Projects →</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo">
+        <div class="photo-placeholder-icon">📸</div>
+        <div class="photo-placeholder-text">add your photo here</div>
+        <!-- To add your photo: replace this div with <img src="your-photo.jpg" alt="Siddharth Venkatesh" style="display:block;width:100%;height:100%;object-fit:cover"> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- RESUME -->
+<section class="resume-section" id="resume">
+  <div class="section-inner">
+    <div class="section-label">02 — Experience</div>
+    <h2>Resume</h2>
+
+    <a href="siddharth-venkatesh-resume.pdf" target="_blank" class="resume-download">
+      <div class="icon">📄</div>
+      <div>
+        <div style="font-weight:500; margin-bottom:2px">Download Full Resume (PDF)</div>
+        <div style="font-size:0.8rem; color:var(--muted)">Opens in a new tab</div>
+      </div>
+      <span style="margin-left:auto; font-size:0.8rem; color:var(--muted)">↗</span>
+    </a>
+
+    <div class="resume-cols">
+      <div>
+        <div class="resume-block fade-in">
+          <h3>Education</h3>
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <div class="resume-entry-title">Emerald High School</div>
+              <div class="resume-entry-date">2024 — 2028</div>
+            </div>
+            <div class="resume-entry-sub">Dublin, California</div>
+            <div class="resume-entry-desc">Grade 10 — on track for graduation 2028</div>
+          </div>
+        </div>
+
+        <div class="resume-block fade-in">
+          <h3>Coursework</h3>
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <div class="resume-entry-title">Computer Science Essentials</div>
+              <div class="resume-entry-date">2024 — Present</div>
+            </div>
+            <div class="resume-entry-desc">Foundational programming concepts, block-based coding, and Python. Completed team projects in game design and AI-assisted tools.</div>
+          </div>
+          <div class="resume-entry">
+            <div class="resume-entry-title">AP World History</div>
+          </div>
+          <div class="resume-entry">
+            <div class="resume-entry-title">AP Chemistry</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="resume-block fade-in">
+          <h3>Technical Skills</h3>
+          <div class="skills-grid" style="padding: 0.5rem 0;">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Block Coding</span>
+            <span class="skill-tag">Game Design</span>
+            <span class="skill-tag">Debugging</span>
+            <span class="skill-tag">Team Collaboration</span>
+          </div>
+        </div>
+
+        <div class="resume-block fade-in">
+          <h3>Interests</h3>
+          <div class="resume-entry">
+            <div class="resume-entry-title">Video Game Design &amp; Development</div>
+            <div class="resume-entry-desc" style="margin-top:0.25rem">Passionate about game mechanics, player experience, and interactive design. Applied these interests in the Racing Derby project.</div>
+          </div>
+          <div class="resume-entry">
+            <div class="resume-entry-title">Educational Technology</div>
+            <div class="resume-entry-desc" style="margin-top:0.25rem">Interested in using software to make learning more effective, as demonstrated in the AP Study Helper project.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">03 — Work</div>
+    <h2>Projects</h2>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1: Racing Derby -->
+      <div class="project-card fade-in">
+        <div class="project-image">
+          <img src="racing-derby.png" alt="Racing Derby screenshot" style="width:100%;height:100%;object-fit:cover;position:relative;z-index:1">
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="course">Computer Science Essentials</span>
+            <span>2024</span>
+          </div>
+          <div class="project-title">Racing Derby</div>
+          <p class="project-desc">
+            Racing Derby is an arcade-style traffic game built by our team using block-based coding. The player controls a car and must dodge an increasing stream of oncoming vehicles — the longer you survive, the faster and more unpredictable the traffic becomes. My role involved designing the collision detection logic and helping tune the difficulty curve so the game felt fair but challenging. Working as a team taught me how to divide tasks, communicate clearly about what each part of the code was doing, and combine everyone's pieces into a finished, playable game.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Block Coding</span>
+            <span class="project-tag">Game Logic</span>
+            <span class="project-tag">Collision Detection</span>
+            <span class="project-tag">Team Project</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">📎 Documentation ↗</a>
+            <a href="#" class="project-link">📋 Rubric ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2: AP Study Helper -->
+      <div class="project-card fade-in">
+        <div class="project-image">
+          <img src="ap-study-helper.png" alt="AP Study Helper screenshot" style="width:100%;height:100%;object-fit:cover;position:relative;z-index:1">
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="course">Computer Science Essentials</span>
+            <span>2024 — 2025</span>
+          </div>
+          <div class="project-title">AP Study Helper</div>
+          <p class="project-desc">
+            AP Study Helper is a Python-based study tool designed to help students review for AP World History and AP Chemistry. Our team built a program that quizzes users on key concepts and tracks which topics they struggle with most, so they can focus their time where it matters. I contributed to writing the question bank logic and the feedback loop that tells users whether their answers are correct. This project challenged me to think about how software can be genuinely useful to real people — not just functional, but actually helpful in a stressful, high-stakes situation like AP exam prep.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Educational Tool</span>
+            <span class="project-tag">Logic Design</span>
+            <span class="project-tag">Team Project</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">📎 Documentation ↗</a>
+            <a href="#" class="project-link">📋 Rubric ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">04 — Connect</div>
+        <div class="contact-big">Let's<br><em>connect.</em></div>
+        <p class="contact-sub">Whether you're a recruiter, college admissions officer, or just want to talk CS — feel free to reach out.</p>
+        <a href="mailto:sidvenky2010@gmail.com" class="btn btn-primary">Send an Email →</a>
+      </div>
+      <div class="contact-details">
+        <div class="contact-detail-item">
+          <div class="contact-detail-icon">📍</div>
+          <div>
+            <div class="contact-detail-label">Location</div>
+            <div class="contact-detail-value">Dublin, California</div>
+          </div>
+        </div>
+        <a href="mailto:sidvenky2010@gmail.com" class="contact-detail-item">
+          <div class="contact-detail-icon">✉️</div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value">sidvenky2010@gmail.com</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text">© 2025 — Siddharth Venkatesh — Emerald High School</div>
+  <div class="footer-text">Computer Science Essentials Portfolio</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
